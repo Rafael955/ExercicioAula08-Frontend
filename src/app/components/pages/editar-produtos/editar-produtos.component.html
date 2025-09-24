@@ -1,0 +1,73 @@
+<div class="container mt-5">
+  <div class="card shadow-sm">
+    <div class="card-header bg-dark text-white">
+      <h4 class="mb-0">Edição de Produto</h4>
+    </div>
+    <div class="card-body">
+      <form [formGroup]="form" (ngSubmit)="onSubmit()">
+        <div class="mb-3">
+          <label for="nomeProduto" class="form-label">Nome do Produto</label>
+          <input type="text" class="form-control" id="nomeProduto" formControlName="nome" placeholder="Informe o nome do produto">
+
+          @if(form.get('nome')?.touched){
+              <div class="text-danger">
+                @if(form.get('nome')?.hasError('required')) {
+                    O nome do produto é obrigatório.        
+                }
+                @else if(form.get('nome')?.hasError('minlength')) {
+                    O nome deverá ter no mínimo 5 caracteres.
+                }
+                @else if(form.get('nome')?.hasError('maxlength')) {
+                    O nome deverá ter no máximo 150 caracteres.
+                }
+              </div>
+          }
+
+        </div>
+        <div class="mb-3">
+          <label for="precoProduto" class="form-label">Preço</label>
+          <div class="input-group">
+            <span class="input-group-text">R$</span>
+            <input type="text" class="form-control" id="precoProduto" formControlName="preco" placeholder="Informe o preço do produto">
+          </div>
+          @if(form.get('preco')?.touched){
+              <div class="text-danger">
+                @if(form.get('preco')?.hasError('required')) {
+                    O preço do produto é obrigatório.        
+                }
+                @else if(form.get('preco')?.hasError('pattern')) {
+                    O preço do produto deve se numérico e ter no máximo 6 digitos com 2 casas decimais.
+                }
+                @else if(form.get('preco')?.hasError('minDecimal')) {
+                    O preço do produto deve ser maior que zero. 
+                }
+              </div>
+             }
+        </div>
+        <div class="mb-3">
+          <label for="quantidadeProduto" class="form-label">Quantidade</label>
+          <input type="number" class="form-control" id="quantidadeProduto" placeholder="Informe a quantidade de produtos" formControlName="quantidade">
+
+          @if(form.get('quantidade')?.touched){
+              <div class="text-danger">
+                @if(form.get('quantidade')?.hasError('required')) {
+                    A quantidade do produto é obrigatória.        
+                }
+                @else if(form.get('quantidade')?.hasError('min')) {
+                    A quantidade mínima deve ser igual ou maior do que zero.
+                }
+                 @else if(form.get('quantidade')?.hasError('max')) {
+                    A quantidade máxima no estoque é de 500 unidades.
+                }
+              </div>
+             }
+
+        </div>
+        <div>
+          <button type="submit" class="btn btn-primary me-2" [disabled]="form.invalid">Atualizar Produto</button>
+          <button type="button" class="btn btn-secondary" routerLink="/consultar-produtos">Cancelar</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,22 @@
+/* navbar.component.css (ou styles.css) */
+
+.navbar-brand {
+    color: #007bff !important;
+}
+
+.nav-link.active-link {
+  color: #007bff !important; 
+  font-weight: 500; 
+  /* Você pode adicionar um underline, um fundo diferente, etc. */
+  /*border-bottom: 1px currentColor #ffffff;*/ /* Exemplo: underline */
+  padding-bottom: 5px; /* Ajuste o padding para o underline */
+}
+
+/* Se quiser manter o efeito hover para o link ativo também */
+.nav-link.active-link:hover {
+    color: #77b6fa !important; /* Um tom mais escuro ao passar o mouse */
+}
+
+.nav-link {
+   color: #77b6fa !important; /* Um tom mais escuro ao passar o mouse */
+}

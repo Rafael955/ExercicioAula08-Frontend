@@ -1,0 +1,23 @@
+<div class="container mt-4">
+    <div class="card">
+        <div class="card-header bg-dark text-white">
+            <h4 class="mb-0">Detalhes do Produto</h4>
+        </div>
+		<div class="card-body">
+			<dl class="row mb-0">
+				<dt class="col-sm-3">Nome do produto</dt>
+				<dd class="col-sm-9">{{ produto.nome }}</dd>
+
+				<dt class="col-sm-3">Preço</dt>
+				<dd class="col-sm-9">{{ produto.preco | currency: 'BRL' }}</dd>
+
+				<dt class="col-sm-3">Quantidade em estoque</dt>
+				<dd class="col-sm-9">{{ produto.quantidade }}</dd>
+			</dl>
+		</div>
+		<div class="card-footer text-end">
+			<a class="btn btn-warning me-2" [routerLink]="[`/editar-produto/${produtoId}`]">Editar Produto</a>
+			<button class="btn btn-secondary" routerLink="/consultar-produtos">Voltar</button>
+		</div>
+	</div>
+</div>
